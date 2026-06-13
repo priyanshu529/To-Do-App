@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Tasks{% endblock %}
+
+{% block content %}
+<!-- Fixed: class "task-box" → class="task-box" -->
+<div class="task-box">
+    <h2>Your Tasks</h2>
+
+    <!-- Fixed: url_for('tasks.add_tasks') → tasks.add_task; method="'POST" → method="POST"; class=""task-form → class="task-form" -->
+    <form action="{{ url_for('tasks.add_task') }}" method="POST" class="task-form">
+        <input type="text" name="title" placeholder="New task..." required>
+        <button type="submit" class="btn">Add</button>
+    </form>
+
+    {% if tasks %}
+    <!-- Fixed: url_for('tasks.clear_tasks') — matches the fixed function name -->
+    <form method="POST" action="{{ url_for('tasks.clear_tasks') }}" class="clear-form">
+        <button type="submit" class="btn btn-clear">Clear All Tasks</button>
+    </form>
+
+    <table class="task-table">
+        <thead>
+            <tr>
+                <th>#</th>
+                <th>Task</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr>
+                <td>{{ loop.index }}</td>
+                <td>{{ task.title }}</td>  <!-- Fixed: was loop.title -->
+                <td>
+                    <span class="badge {{ task.status | lower }}">{{ task.status }}</span>
+                </td>
+                <td>
+                    <!-- Fixed: url_for('task.toggle_status') → 'tasks.toggle_status'; class="'btn-small" → class="btn-small" -->
+                    <form action="{{ url_for('tasks.toggle_status', task_id=task.id) }}" method="POST">
+                        <button type="submit" class="btn-small">Next</button>
+                    </form>
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    {% else %}
+    <p class="empty-msg">No tasks yet — add one above!</p>
+    {% endif %}
+</div>
+{% endblock %}

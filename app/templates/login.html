@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Login{% endblock %}
+
+{% block content %}
+<!-- Fixed: class "login-box" → class="login-box" -->
+<div class="login-box">
+    <h2>Login</h2>
+    <form method="POST">
+        <div class="form-group">
+            <!-- Fixed: for "username" → for="username" -->
+            <label for="username">Username</label>
+            <input type="text" name="username" id="username" required>
+        </div>
+        <div class="form-group">
+            <!-- Fixed: for "Password" → for="password"; name="Password" → name="password" -->
+            <label for="password">Password</label>
+            <input type="password" name="password" id="password" required>
+        </div>
+        <button type="submit" class="btn">Login</button>
+    </form>
+    <p class="register-link">Don't have an account? <a href="#">Register</a></p>
+</div>
+{% endblock %}
